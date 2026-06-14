@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт по заказу дизайна сайта</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #1a1a2e;
+            margin: 0;
+        }
+
+        .header {
+            border-bottom: 3px solid #7b2cbf;
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 22pt;
+            color: #7b2cbf;
+        }
+
+        .header .subtitle {
+            font-size: 11pt;
+            color: #5a189a;
+            margin-bottom: 4px;
+        }
+
+        .header .meta {
+            font-size: 10pt;
+            color: #6c757d;
+        }
+
+        .section {
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 12pt;
+            font-weight: 700;
+            color: #7b2cbf;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0 0 8px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .section-content {
+            background: #f8f9fa;
+            border-left: 4px solid #7b2cbf;
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .client-name {
+            font-size: 16pt;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .requirements-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .requirements-list li {
+            margin-bottom: 6px;
+        }
+
+        .highlight-box {
+            background: #fff8e6;
+            border: 1px solid #ffe08a;
+            border-left: 4px solid #f4a261;
+        }
+
+        .prompt-box {
+            background: #f3eef8;
+            border-left: 4px solid #9d4edd;
+            font-size: 10pt;
+            font-style: italic;
+            color: #495057;
+        }
+
+        .mockup-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .mockup-caption {
+            font-size: 9pt;
+            color: #6c757d;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 36px;
+            padding-top: 12px;
+            border-top: 1px solid #dee2e6;
+            font-size: 9pt;
+            color: #adb5bd;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="subtitle">Design Order Report</div>
+        <h1>Отчёт по заказу дизайна сайта</h1>
+        <div class="meta">Сформирован: {{ generated_at }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Клиент</div>
+        <div class="section-content client-name">{{ client_name }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Тема проекта</div>
+        <div class="section-content">{{ topic }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Основной запрос</div>
+        <div class="section-content highlight-box">{{ main_request }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Желаемые сроки и стоимость</div>
+        <div class="section-content">{{ timeline_and_cost }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Требования к сайту</div>
+        <div class="section-content">
+            <ul class="requirements-list">
+                {% for item in product_requirements %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Визуальный стиль</div>
+        <div class="section-content">{{ design_style }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Пример дизайна (AI mockup)</div>
+        <div class="section-content">
+            <img class="mockup-image" src="{{ mockup_image_uri }}" alt="Mockup главной страницы">
+            <div class="mockup-caption">Сгенерировано на основе промпта OpenAI Images</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Промпт для генерации</div>
+        <div class="section-content prompt-box">{{ image_prompt }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Следующие шаги</div>
+        <div class="section-content">{{ next_steps }}</div>
+    </div>
+
+    <div class="footer">
+        AI Client Report Generator &mdash; отчёт по заказу дизайна с AI mockup
+    </div>
+</body>
+</html>
